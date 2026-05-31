@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+forecasting/model.pkl
+data/synthetic_parking_history.csv
+.gradio/
