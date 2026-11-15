@@ -5,3 +5,6 @@ __pycache__/
 forecasting/model.pkl
 data/synthetic_parking_history.csv
 .gradio/
+
+# Sample footage is not redistributed (stock-video licence); put your own file here
+data/*.mp4

@@ -122,7 +122,7 @@ class RoboflowImageSource(ParkingVisionSource):
             result = client.infer(
                 str(image_path), model_id=self._settings.roboflow_model_id
             )
-        except Exception as exc:  # noqa: BLE001 - surface any SDK/network error
+        except Exception as exc:
             logger.exception("Roboflow inference failed")
             raise VisionError(f"Roboflow inference failed: {exc}") from exc
 
@@ -186,7 +186,7 @@ class RoboflowVideoSource(ParkingVisionSource):
         try:
             logger.info("Running Roboflow inference on sampled video frame")
             result = client.infer(frame, model_id=self._settings.roboflow_model_id)
-        except Exception as exc:  # noqa: BLE001 - surface any SDK/network error
+        except Exception as exc:
             logger.exception("Roboflow inference failed")
             raise VisionError(f"Roboflow inference failed: {exc}") from exc
 

@@ -32,6 +32,6 @@ def parking_availability_tool() -> dict[str, Any]:
     except VisionError as exc:
         logger.error("Availability tool failed: %s", exc)
         return {"error": str(exc)}
-    except Exception as exc:  # noqa: BLE001 - never crash the agent loop
+    except Exception as exc:
         logger.exception("Unexpected error in availability tool")
         return {"error": f"Unexpected error: {exc}"}

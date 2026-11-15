@@ -30,6 +30,6 @@ def parking_forecast_tool(datetime: str) -> dict[str, Any]:
         parsed = ForecastInput(datetime=datetime)
         result = forecast_occupancy(parsed.datetime)
         return result.model_dump()
-    except Exception as exc:  # noqa: BLE001 - never crash the agent loop
+    except Exception as exc:
         logger.exception("Forecast tool failed")
         return {"error": f"Forecast failed: {exc}"}

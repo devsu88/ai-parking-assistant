@@ -8,7 +8,7 @@ A conversational AI assistant that answers questions about parking:
 
 It is built as a **LangGraph ReAct-style agent** with **tool calling**, using:
 
-- **OpenAI** (`gpt-5-nano`) as the reasoning LLM
+- **OpenAI** (`gpt-4o-mini` by default, set with `OPENAI_MODEL`) as the reasoning LLM
 - **Roboflow Inference SDK** for real-time availability from a parking image
 - **Prophet** for occupancy forecasting (rich synthetic training data)
 - **Gradio** for the chat UI
@@ -76,8 +76,9 @@ from a video instead of using a single static image, simulating a live feed:
   occupancy varies over time. `sequential` advances through the footage
   (~1 second per call), simulating a live feed.
 
-Frames are read with OpenCV and passed directly to Roboflow as NumPy arrays (no
-temp files). The source is selected behind the `ParkingVisionSource` interface,
+The sample video is not included in the repository (stock-footage licence): put your own
+file in `data/` and point `PARKING_VIDEO_PATH` at it. Frames are read with OpenCV and passed
+directly to Roboflow as NumPy arrays (no temp files). The source is selected behind the `ParkingVisionSource` interface,
 so swapping a real camera stream later is straightforward.
 
 ## Usage
@@ -116,6 +117,24 @@ Prophet is a good fit here because:
 
 The exposed `confidence` is derived from the width of Prophet's prediction
 interval relative to the lot size (narrower interval => higher confidence).
+
+## Tests
+
+```bash
+uv run pytest
+```
+
+The tests cover how raw detections become occupied/free counts (including models that only detect
+cars, unknown labels and malformed output). The vision source is faked, so they need no API key.
+CI runs lint and tests on every push.
+
+## Limitations
+
+- The "live" feed is simulated: the demo samples frames from a still image or a video, not from a camera.
+- The forecaster is trained on **synthetic** history, so its predictions show how the system works,
+  not real parking demand. Plugging in real counts means replacing `data/synthetic_parking_history.csv`.
+- Counting depends on the Roboflow model's labels; `OCCUPIED_CLASSES` / `FREE_CLASSES` must match them.
+- The forecasting and agent paths have no automated tests yet; only the vision counting does.
 
 ## Notes
 

@@ -81,7 +81,7 @@ def forecast_occupancy(
     lower = float(row["yhat_lower"])
     upper = float(row["yhat_upper"])
 
-    occupied = int(round(min(max(yhat, 0.0), total_spots)))
+    occupied = round(min(max(yhat, 0.0), total_spots))
     free = max(total_spots - occupied, 0)
     confidence = _confidence_from_interval(lower, upper, total_spots)
 

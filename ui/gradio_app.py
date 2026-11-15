@@ -58,7 +58,7 @@ def respond(message: str, history: list[dict[str, str]]) -> str:
         result = graph.invoke({"messages": messages})
         reply = result["messages"][-1].content
         return reply or "(no response)"
-    except Exception as exc:  # noqa: BLE001 - show a friendly error in the UI
+    except Exception as exc:
         logger.exception("Agent invocation failed")
         return f"Sorry, something went wrong: {exc}"
 

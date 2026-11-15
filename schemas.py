@@ -22,7 +22,7 @@ class ParkingAvailability(BaseModel):
     )
 
     @classmethod
-    def from_counts(cls, total: int, occupied: int, free: int) -> "ParkingAvailability":
+    def from_counts(cls, total: int, occupied: int, free: int) -> ParkingAvailability:
         """Build an instance from raw counts, computing the occupancy rate."""
 
         total = max(total, 0)
