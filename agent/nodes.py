@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from langchain_core.messages import SystemMessage
+from langchain_core.runnables import Runnable, RunnableConfig
 from langchain_openai import ChatOpenAI
 from langgraph.graph import MessagesState
 from langgraph.prebuilt import ToolNode
@@ -19,33 +20,25 @@ TOOLS = [parking_availability_tool, parking_forecast_tool]
 tool_node = ToolNode(TOOLS)
 
 
-def _build_llm() -> ChatOpenAI:
+def _build_llm(api_key: str | None = None) -> Runnable:
+    """Build the chat model. A per-request key (public demo) wins over the environment."""
+
     settings = get_settings()
-    if not settings.openai_api_key:
+    key = api_key or settings.openai_api_key
+    if not key:
         raise RuntimeError(
-            "OPENAI_API_KEY is not set. Provide it in your .env file."
+            "An OpenAI API key is required: enter it in the app, or set OPENAI_API_KEY in your .env file."
         )
-    llm = ChatOpenAI(
-        model=settings.openai_model,
-        temperature=0,
-        api_key=settings.openai_api_key,
-    )
+    llm = ChatOpenAI(model=settings.openai_model, temperature=0, api_key=key)
     return llm.bind_tools(TOOLS)
 
 
-# Built once and reused; the system prompt datetime is refreshed per call.
-_llm_with_tools = None
-
-
-def agent_node(state: MessagesState) -> dict:
+def agent_node(state: MessagesState, config: RunnableConfig) -> dict:
     """LLM reasoning node: may answer directly or request tool calls."""
 
-    global _llm_with_tools
-    if _llm_with_tools is None:
-        _llm_with_tools = _build_llm()
-
+    api_key = (config.get("configurable") or {}).get("openai_api_key")
     messages = [SystemMessage(content=build_system_prompt()), *state["messages"]]
-    response = _llm_with_tools.invoke(messages)
+    response = _build_llm(api_key).invoke(messages)
     return {"messages": [response]}
 
 

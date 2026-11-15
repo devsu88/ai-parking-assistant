@@ -1,11 +1,18 @@
 """Occupancy counting from raw detections. The vision source is faked, so no Roboflow call is made."""
 
+import json
+
 import pytest
 
 from config import Settings
 from schemas import ParkingAvailability
 from vision.parking_detector import ParkingDetector
-from vision.roboflow_client import ParkingVisionSource, VisionError
+from vision.roboflow_client import (
+    CachedVisionSource,
+    ParkingVisionSource,
+    VisionError,
+    build_vision_source,
+)
 
 
 class FakeSource(ParkingVisionSource):
@@ -63,3 +70,54 @@ def test_malformed_predictions_raise():
 def test_occupancy_rate_is_a_fraction():
     availability = ParkingAvailability.from_counts(total=10, occupied=4, free=6)
     assert availability.occupancy_rate == pytest.approx(0.4)
+
+
+# --- vision source selection and the saved-detection source (public demo) ---
+
+
+
+
+def test_cached_source_replays_the_saved_detection(tmp_path):
+    saved = tmp_path / "detection.json"
+    saved.write_text(json.dumps({"predictions": [{"class": "car"}, {"class": "car"}]}))
+    settings = Settings(cached_detection_path=saved, total_spots=5)
+
+    result = ParkingDetector(source=CachedVisionSource(settings), settings=settings).get_availability()
+
+    assert (result.occupied_spots, result.free_spots) == (2, 3)
+
+
+def test_cached_source_reports_an_unreadable_file(tmp_path):
+    settings = Settings(cached_detection_path=tmp_path / "missing.json")
+    with pytest.raises(VisionError):
+        CachedVisionSource(settings).detect()
+
+
+def test_without_a_roboflow_key_the_saved_detection_is_used(tmp_path):
+    saved = tmp_path / "detection.json"
+    saved.write_text("{}")
+    settings = Settings(cached_detection_path=saved, roboflow_api_key=None)
+    assert isinstance(build_vision_source(settings), CachedVisionSource)
+
+
+def test_with_a_roboflow_key_the_live_source_is_used(tmp_path):
+    saved = tmp_path / "detection.json"
+    saved.write_text("{}")
+    settings = Settings(cached_detection_path=saved, roboflow_api_key="key", roboflow_model_id="m/1")
+    assert not isinstance(build_vision_source(settings), CachedVisionSource)
+
+
+def test_visitor_key_is_required_when_the_environment_has_none(monkeypatch):
+    from agent import nodes
+
+    monkeypatch.setattr(nodes, "get_settings", lambda: Settings(openai_api_key=None))
+    with pytest.raises(RuntimeError, match="API key is required"):
+        nodes._build_llm(None)
+
+
+def test_visitor_key_is_used_for_the_model(monkeypatch):
+    from agent import nodes
+
+    monkeypatch.setattr(nodes, "get_settings", lambda: Settings(openai_api_key="env-key"))
+    llm = nodes._build_llm("visitor-key")
+    assert llm.bound.openai_api_key.get_secret_value() == "visitor-key"

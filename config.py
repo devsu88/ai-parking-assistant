@@ -54,9 +54,13 @@ class Settings(BaseModel):
     # frames. When set and present, it can be used instead of the static image.
     parking_video_path: Path | None = Field(default=None)
 
-    # Which vision source to use: "auto" (video if available, else image),
-    # "image" or "video".
+    # Which vision source to use: "auto" (video if available, else image; or the
+    # saved detection below when no Roboflow key is set), "image", "video" or "cached".
     vision_source: str = Field(default="auto")
+
+    # Saved Roboflow response for the sample image. Used by the public demo so
+    # visitors do not need a Roboflow key.
+    cached_detection_path: Path = Field(default=ROOT_DIR / "data" / "sample_detection.json")
 
     # Frame selection strategy for the video source: "random" (a random frame
     # per query, simulating changing conditions) or "sequential" (advance one
@@ -119,6 +123,11 @@ def get_settings() -> Settings:
             else None
         ),
         vision_source=os.getenv("VISION_SOURCE", "auto").strip().lower(),
+        cached_detection_path=Path(
+            os.getenv(
+                "CACHED_DETECTION_PATH", str(ROOT_DIR / "data" / "sample_detection.json")
+            )
+        ),
         video_frame_strategy=os.getenv("VIDEO_FRAME_STRATEGY", "random").strip().lower(),
         occupied_classes=_csv(
             "OCCUPIED_CLASSES",

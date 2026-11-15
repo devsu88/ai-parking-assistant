@@ -8,6 +8,7 @@ just implement another ``ParkingVisionSource``.
 
 from __future__ import annotations
 
+import json
 import random
 from abc import ABC, abstractmethod
 from pathlib import Path
@@ -70,6 +71,23 @@ class ParkingVisionSource(ABC):
     @abstractmethod
     def detect(self) -> dict[str, Any]:
         """Return raw predictions for the current parking scene."""
+
+
+class CachedVisionSource(ParkingVisionSource):
+    """Replays a saved detection of the sample image.
+
+    The public demo uses this so visitors do not need a Roboflow account: the
+    counts come from a real Roboflow response recorded once on the sample image.
+    """
+
+    def __init__(self, settings: Settings | None = None) -> None:
+        self._path = Path((settings or get_settings()).cached_detection_path)
+
+    def detect(self) -> dict[str, Any]:
+        try:
+            return json.loads(self._path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise VisionError(f"Cannot read the saved detection at {self._path}: {exc}") from exc
 
 
 class RoboflowImageSource(ParkingVisionSource):
@@ -199,7 +217,9 @@ def build_vision_source(settings: Settings | None = None) -> ParkingVisionSource
     Selection rules based on ``VISION_SOURCE``:
     * "video"  -> always use the video source,
     * "image"  -> always use the static image source,
-    * "auto"   -> use the video if a valid path is configured, else the image.
+    * "cached" -> replay the saved detection of the sample image (no Roboflow call),
+    * "auto"   -> use the video if a valid path is configured, else the image; with no
+      Roboflow key and a saved detection present, replay the saved detection.
     """
 
     settings = settings or get_settings()
@@ -208,6 +228,13 @@ def build_vision_source(settings: Settings | None = None) -> ParkingVisionSource
     video_available = bool(
         settings.parking_video_path and Path(settings.parking_video_path).exists()
     )
+
+    cache_available = Path(settings.cached_detection_path).exists()
+    if mode == "cached" or (
+        mode == "auto" and not settings.roboflow_api_key and cache_available
+    ):
+        logger.info("Using saved detection of the sample image (no Roboflow call)")
+        return CachedVisionSource(settings)
 
     if mode == "video" or (mode == "auto" and video_available):
         logger.info("Using video vision source (strategy=%s)", settings.video_frame_strategy)

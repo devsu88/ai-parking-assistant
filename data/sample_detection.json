@@ -1,0 +1,506 @@
+{
+ "inference_id": "4fdbd25b-a17c-41b2-9ddb-0052fc912816",
+ "time": 0.06430324632674456,
+ "resolved_model": {
+  "model_id": "parking-space-ipm1b/4",
+  "model_package_id": "341349e9c9f96e1bbe9f80d3dd33e463",
+  "backend": "onnx",
+  "quantization": "fp32"
+ },
+ "image": {
+  "width": 1280,
+  "height": 853
+ },
+ "predictions": [
+  {
+   "x": 1106.5,
+   "y": 637.0,
+   "width": 81.0,
+   "height": 136.0,
+   "confidence": 0.8121193051338196,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "f2fe4ff3-e3e3-4635-b321-e71ac7d980de"
+  },
+  {
+   "x": 592.5,
+   "y": 504.0,
+   "width": 65.0,
+   "height": 124.0,
+   "confidence": 0.805732786655426,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "a60613c5-0a45-4613-a162-256f4a6a037c"
+  },
+  {
+   "x": 976.5,
+   "y": 634.5,
+   "width": 79.0,
+   "height": 139.0,
+   "confidence": 0.8027259111404419,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "d025b8f1-091f-4fdc-88ee-9b8948a0b83d"
+  },
+  {
+   "x": 530.0,
+   "y": 504.0,
+   "width": 60.0,
+   "height": 124.0,
+   "confidence": 0.7963459491729736,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "006f66ee-43fe-43c2-85f1-538ecd43783d"
+  },
+  {
+   "x": 463.0,
+   "y": 634.0,
+   "width": 74.0,
+   "height": 134.0,
+   "confidence": 0.7920919060707092,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "9a6d097a-dd7e-40f2-823b-865404719b10"
+  },
+  {
+   "x": 1019.0,
+   "y": 252.0,
+   "width": 68.0,
+   "height": 110.0,
+   "confidence": 0.7805677056312561,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "9a1e3993-b593-42e7-b232-4e4fbe22f17e"
+  },
+  {
+   "x": 1091.5,
+   "y": 505.0,
+   "width": 79.0,
+   "height": 118.0,
+   "confidence": 0.780271589756012,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "4aacd8e7-2ac5-4ac0-bbc5-ebb3ea2b444e"
+  },
+  {
+   "x": 1042.5,
+   "y": 636.0,
+   "width": 77.0,
+   "height": 134.0,
+   "confidence": 0.7781935930252075,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "bd4f9b88-d2f5-40a6-95b2-44a6c2c40c53"
+  },
+  {
+   "x": 399.5,
+   "y": 633.5,
+   "width": 71.0,
+   "height": 135.0,
+   "confidence": 0.7759582996368408,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "03186129-9d03-4971-8c62-58c7c0aa1d82"
+  },
+  {
+   "x": 849.5,
+   "y": 635.5,
+   "width": 73.0,
+   "height": 133.0,
+   "confidence": 0.7602072954177856,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "c1a5e2a6-5dbd-49ab-a5ed-26a445a23677"
+  },
+  {
+   "x": 342.5,
+   "y": 505.0,
+   "width": 71.0,
+   "height": 122.0,
+   "confidence": 0.759864091873169,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "195d6877-05d2-4a9e-bc35-015ae95b93d3"
+  },
+  {
+   "x": 526.5,
+   "y": 636.5,
+   "width": 69.0,
+   "height": 135.0,
+   "confidence": 0.756908118724823,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "97d713a1-9b53-4d93-b760-62b0b5b4f378"
+  },
+  {
+   "x": 469.0,
+   "y": 501.0,
+   "width": 66.0,
+   "height": 120.0,
+   "confidence": 0.7479044795036316,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "195b51a4-7933-4de3-8bf7-31b952572648"
+  },
+  {
+   "x": 1171.5,
+   "y": 639.0,
+   "width": 83.0,
+   "height": 136.0,
+   "confidence": 0.7389600276947021,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "9a68f82c-9e5f-4a17-a0cb-9fe1e58017bc"
+  },
+  {
+   "x": 334.0,
+   "y": 632.5,
+   "width": 78.0,
+   "height": 135.0,
+   "confidence": 0.729042649269104,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "bb103330-82b8-448f-8e0c-6f72c4167354"
+  },
+  {
+   "x": 1027.5,
+   "y": 504.0,
+   "width": 73.0,
+   "height": 120.0,
+   "confidence": 0.728405773639679,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "88adc925-f33e-4243-bf11-665c4916fcb7"
+  },
+  {
+   "x": 405.5,
+   "y": 501.5,
+   "width": 65.0,
+   "height": 119.0,
+   "confidence": 0.7277657389640808,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "c18e8f74-fca9-4785-b4ff-846768be8aaf"
+  },
+  {
+   "x": 1077.5,
+   "y": 253.0,
+   "width": 67.0,
+   "height": 110.0,
+   "confidence": 0.7272977232933044,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "cdbde73c-0f0b-4f5f-a277-c23f920cdc2d"
+  },
+  {
+   "x": 913.5,
+   "y": 635.0,
+   "width": 73.0,
+   "height": 134.0,
+   "confidence": 0.7272405624389648,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "2c0c74c6-5d00-4361-8f34-f59e83e4ef52"
+  },
+  {
+   "x": 784.5,
+   "y": 634.0,
+   "width": 69.0,
+   "height": 136.0,
+   "confidence": 0.7232993245124817,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "3cdece4a-b7d9-436a-9d69-f60ed1f615b2"
+  },
+  {
+   "x": 962.5,
+   "y": 250.5,
+   "width": 65.0,
+   "height": 111.0,
+   "confidence": 0.7184271216392517,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "d8aa66c5-d2c0-444b-9004-e78951917416"
+  },
+  {
+   "x": 1136.0,
+   "y": 255.0,
+   "width": 70.0,
+   "height": 110.0,
+   "confidence": 0.7114924788475037,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "70faa3c9-b4aa-4506-9d58-568ac33bd0f9"
+  },
+  {
+   "x": 903.0,
+   "y": 251.5,
+   "width": 66.0,
+   "height": 107.0,
+   "confidence": 0.7005576491355896,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "32f65d69-ff8f-4668-9db6-e55a8564dd40"
+  },
+  {
+   "x": 439.0,
+   "y": 245.0,
+   "width": 64.0,
+   "height": 110.0,
+   "confidence": 0.6954614520072937,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "de4c55dc-8311-4e09-bcc6-a89b3eecdd0a"
+  },
+  {
+   "x": 1216.0,
+   "y": 508.5,
+   "width": 82.0,
+   "height": 121.0,
+   "confidence": 0.6905568242073059,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "3146311b-768e-4c50-b33d-71a529385128"
+  },
+  {
+   "x": 1154.0,
+   "y": 508.0,
+   "width": 72.0,
+   "height": 118.0,
+   "confidence": 0.688163161277771,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "4b81ea2b-bcf1-49d7-9c84-9b62e2a60b2d"
+  },
+  {
+   "x": 968.0,
+   "y": 503.5,
+   "width": 70.0,
+   "height": 121.0,
+   "confidence": 0.6766620874404907,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "fbf4d4cc-0b30-468d-9d05-1209091a4c6e"
+  },
+  {
+   "x": 380.0,
+   "y": 245.5,
+   "width": 68.0,
+   "height": 111.0,
+   "confidence": 0.6669183969497681,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "a32a370e-1719-467a-b096-7af46c23a136"
+  },
+  {
+   "x": 717.0,
+   "y": 502.0,
+   "width": 64.0,
+   "height": 118.0,
+   "confidence": 0.6644582748413086,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "6cc873fe-30a9-498a-836c-058fd4ac47e6"
+  },
+  {
+   "x": 260.0,
+   "y": 629.0,
+   "width": 92.0,
+   "height": 140.0,
+   "confidence": 0.6538569331169128,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "09b3d1e2-b682-4ad4-9835-0fad8697e17d"
+  },
+  {
+   "x": 845.0,
+   "y": 250.5,
+   "width": 60.0,
+   "height": 103.0,
+   "confidence": 0.6321550607681274,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "417c8473-4702-4a28-a61c-7e6cc3f74ad4"
+  },
+  {
+   "x": 497.5,
+   "y": 246.0,
+   "width": 61.0,
+   "height": 110.0,
+   "confidence": 0.6286754608154297,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "9bbb5a5f-0a2a-49d5-81b2-31b2b9f05fed"
+  },
+  {
+   "x": 591.5,
+   "y": 636.0,
+   "width": 71.0,
+   "height": 134.0,
+   "confidence": 0.6267759203910828,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "6e961a16-2feb-4588-a76d-0f79cb5a0297"
+  },
+  {
+   "x": 655.5,
+   "y": 501.0,
+   "width": 59.0,
+   "height": 120.0,
+   "confidence": 0.6175847053527832,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "b2c3bd17-a60a-4f33-a00f-39169bc56ca1"
+  },
+  {
+   "x": 778.5,
+   "y": 505.0,
+   "width": 63.0,
+   "height": 106.0,
+   "confidence": 0.6169630885124207,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "df71befb-fb58-430c-8b9e-0d604d35937b"
+  },
+  {
+   "x": 269.5,
+   "y": 503.0,
+   "width": 91.0,
+   "height": 122.0,
+   "confidence": 0.6054937839508057,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "f83b01b4-ca8a-4314-835f-6b80700d2012"
+  },
+  {
+   "x": 721.5,
+   "y": 635.5,
+   "width": 71.0,
+   "height": 135.0,
+   "confidence": 0.6004034876823425,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "d05cc890-05d5-47a4-9668-c47028a7aa8a"
+  },
+  {
+   "x": 1235.0,
+   "y": 641.0,
+   "width": 88.0,
+   "height": 140.0,
+   "confidence": 0.5957996845245361,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "1033d56b-645f-4954-8938-2c184b914baf"
+  },
+  {
+   "x": 787.0,
+   "y": 247.0,
+   "width": 62.0,
+   "height": 104.0,
+   "confidence": 0.5717584490776062,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "8274139d-3acb-4645-a471-b74f55614565"
+  },
+  {
+   "x": 656.5,
+   "y": 636.0,
+   "width": 65.0,
+   "height": 136.0,
+   "confidence": 0.5696452856063843,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "d08d7477-c0df-46a3-ae04-341000aa7dbf"
+  },
+  {
+   "x": 322.5,
+   "y": 246.5,
+   "width": 71.0,
+   "height": 111.0,
+   "confidence": 0.5466674566268921,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "21d4e042-9221-4c7e-8695-318a2457a5cb"
+  },
+  {
+   "x": 555.0,
+   "y": 248.0,
+   "width": 58.0,
+   "height": 110.0,
+   "confidence": 0.5378633141517639,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "fc8eb91c-5051-4cd1-88f2-dab8dd4c3f62"
+  },
+  {
+   "x": 1261.0,
+   "y": 512.5,
+   "width": 36.0,
+   "height": 113.0,
+   "confidence": 0.5048735737800598,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "56a67594-46f6-473b-87ac-40d1ce33292f"
+  },
+  {
+   "x": 613.0,
+   "y": 250.5,
+   "width": 62.0,
+   "height": 113.0,
+   "confidence": 0.49569690227508545,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "b65081e0-c8b8-4237-be48-0b7dd12a5e1b"
+  },
+  {
+   "x": 1193.0,
+   "y": 255.5,
+   "width": 76.0,
+   "height": 113.0,
+   "confidence": 0.4754021167755127,
+   "class": "occupied",
+   "class_id": 1,
+   "detection_id": "c39166e5-a7ec-421a-baec-f0ecbc3ce9aa"
+  },
+  {
+   "x": 840.5,
+   "y": 502.5,
+   "width": 69.0,
+   "height": 113.0,
+   "confidence": 0.4574713706970215,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "4f95857b-b2ed-438e-aea4-f301946f3232"
+  },
+  {
+   "x": 671.5,
+   "y": 251.5,
+   "width": 63.0,
+   "height": 113.0,
+   "confidence": 0.43765753507614136,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "0b31201d-d20c-4263-b6a4-8d410aeb7875"
+  },
+  {
+   "x": 1266.0,
+   "y": 642.0,
+   "width": 26.0,
+   "height": 142.0,
+   "confidence": 0.4343811869621277,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "75bd9383-0f2d-494e-80c3-a95f9206c223"
+  },
+  {
+   "x": 906.0,
+   "y": 503.5,
+   "width": 70.0,
+   "height": 117.0,
+   "confidence": 0.42975229024887085,
+   "class": "empty",
+   "class_id": 0,
+   "detection_id": "00d1878e-0b29-4907-89f0-fb0ace1d8834"
+  }
+ ]
+}
