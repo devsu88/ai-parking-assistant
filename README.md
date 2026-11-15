@@ -1,18 +1,6 @@
----
-title: AI Parking Assistant
-emoji: 🅿️
-colorFrom: blue
-colorTo: gray
-sdk: gradio
-sdk_version: 6.15.2
-python_version: "3.11"
-app_file: app.py
-pinned: false
----
-
 # AI Parking Assistant
 
-**[Live demo on Hugging Face Spaces](https://huggingface.co/spaces/devsu/ai-parking-assistant)**: bring your own OpenAI API key (it stays in your browser session and is never stored). In the demo, availability comes from a Roboflow detection of the sample image recorded beforehand, so no vision account is needed.
+![Chat answering an availability question and a forecast (demo mode)](docs/chat.png)
 
 A conversational AI assistant that answers questions about parking:
 
@@ -54,27 +42,15 @@ ai-parking-assistant/
 └── ui/                     # Gradio app
 ```
 
-## Public demo
+## Demo mode (no vision account)
 
-The Hugging Face Space runs this same code. Two things differ from a local setup:
+With no `ROBOFLOW_API_KEY`, the app replays `data/sample_detection.json`, a real Roboflow response recorded once
+for `data/parking_sample.jpg` (or force it with `VISION_SOURCE=cached`). This lets anyone try the agent with only an
+OpenAI key. Set the Roboflow variables to run live detection instead.
 
-- **Visitors enter their own OpenAI API key** in the chat's *Additional Inputs*. The key is passed to the
-  agent for that request only; it is not stored or logged, and the Space holds no secrets.
-- **Vision uses a saved detection.** With no `ROBOFLOW_API_KEY`, the app replays
-  `data/sample_detection.json`, a real Roboflow response for `data/parking_sample.jpg` (or force it with
-  `VISION_SOURCE=cached`). Set the Roboflow variables to run live detection.
-
-The Space needs a `requirements.txt` (it does not read `pyproject.toml`); regenerate it after changing
-dependencies with `uv export --no-hashes --no-dev --no-emit-project -o requirements.txt`. The forecasting model
-is trained on first start, which adds a short delay after the Space wakes up.
-
-To publish a new version to the Space, push a single snapshot commit (the Space rejects the old 11 MB video that
-still sits in this repository's history):
-
-```bash
-git remote add hf git@hf.co:spaces/devsu/ai-parking-assistant   # once
-git push --force hf "$(git commit-tree HEAD^{tree} -m "Deploy $(git rev-parse --short HEAD)")":refs/heads/main
-```
+The OpenAI key can also be typed into the chat's *Additional Inputs*. It is passed to the agent for that request
+only and is never stored or logged, which is what a hosted demo needs; when the field is empty the key from `.env`
+is used. A hosted demo is not set up yet.
 
 ## Setup
 
